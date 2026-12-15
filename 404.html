@@ -1,28 +1,594 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
-    <title>July Uprising — Bangladesh's 2024 Student-People's Mass Uprising</title>
-    <meta name="description" content="A memorial website for the historic student-people's mass uprising in Bangladesh in July 2024." />
-    <meta name="author" content="July Uprising" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ibrahim Mahmud</title>
+    <meta name="description" content="Ibrahim Mahmud's portfolio." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #171717;
+        --body: #555555;
+        --soft: #888888;
+        --faint: #aaaaaa;
+        --line: #e7e7e7;
+        --line-strong: #c9c9c9;
+        --chip: #f4f4f5;
+        --chip-ink: #525252;
+        --glow: rgba(23, 23, 23, 0.06);
+        --grid-line: rgba(23, 23, 23, 0.045);
+        --dot: rgba(23, 23, 23, 0.21);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111111;
+          --ink: #e5e5e5;
+          --body: #a3a3a3;
+          --soft: #8a8a8a;
+          --faint: #666666;
+          --line: #262626;
+          --line-strong: #404040;
+          --chip: #1e1e1e;
+          --chip-ink: #a3a3a3;
+          --glow: rgba(255, 255, 255, 0.075);
+          --grid-line: rgba(255, 255, 255, 0.05);
+          --dot: rgba(255, 255, 255, 0.22);
+        }
+      }
 
-    <meta property="og:title" content="July Uprising — Bangladesh's 2024 Student-People's Mass Uprising" />
-    <meta property="og:description" content="A memorial to the July 2024 uprising in Bangladesh: 1,500 photographs, the full timeline, and the official list of 834 martyrs." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ibrahimmahmudx.github.io/" />
-    <meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Quota_reformation_movement_2024_01.jpg/1920px-Quota_reformation_movement_2024_01.jpg" />
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        /* Background variant A (default): a soft radial glow at the top plus a
+           faint large-scale grid, so the page has a visible texture on every
+           screen size (the margin branches alone disappear on small screens). */
+        background-image:
+          radial-gradient(56rem 34rem at 50% -12rem, var(--glow), transparent 70%),
+          linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: auto, 100% 148px, 148px 100%;
+        background-attachment: fixed;
+        color: var(--body);
+        font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="July Uprising — Bangladesh's 2024 Student-People's Mass Uprising" />
-    <meta name="twitter:description" content="A memorial to the July 2024 uprising in Bangladesh: 1,500 photographs, the full timeline, and the official list of 834 martyrs." />
-    <meta name="twitter:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Quota_reformation_movement_2024_01.jpg/1920px-Quota_reformation_movement_2024_01.jpg" />
-    <script type="module" crossorigin src="/assets/index-DYuuYO3R.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dk4X8P4E.css">
+      ::selection { background: var(--ink); color: var(--bg); }
+
+      a { color: var(--ink); text-decoration: none; }
+
+      /* ---------- Decorative branch line-art (page margins) ---------- */
+      .decor {
+        position: fixed;
+        z-index: 0;
+        pointer-events: none;
+        color: var(--ink);
+        opacity: 0.15;
+      }
+      .decor-tl { top: -10px; left: 4vw; width: 210px; transform: rotate(8deg); }
+      .decor-l { top: 46vh; left: -30px; width: 190px; transform: scaleX(-1) rotate(24deg); }
+      .decor-r { top: 24vh; right: -24px; width: 170px; transform: rotate(-18deg); }
+      /* Branches stay visible on small screens too, just smaller — hiding them
+         on phones made the branches variant read as a blank page. */
+      @media (max-width: 1020px) {
+        .decor-tl { width: 118px; left: 2vw; }
+        .decor-l { width: 104px; left: -22px; }
+        .decor-r { width: 96px; right: -18px; }
+      }
+
+      /* ---------- Background variant B (alternates with A on each visit) ---------- */
+      html.bg-b body {
+        background-image: radial-gradient(circle at 1px 1px, var(--dot) 1.3px, transparent 0);
+        background-size: 24px 24px;
+      }
+      html.bg-b .decor-tl { left: auto; right: 4vw; transform: scaleX(-1) rotate(10deg); }
+      html.bg-b .decor-l { top: auto; bottom: -24px; left: 2vw; transform: rotate(-14deg); }
+      html.bg-b .decor-r { display: none; }
+
+      /* ---------- Top bar ---------- */
+      .topbar {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 22px clamp(20px, 4vw, 44px);
+      }
+      .mark {
+        font-family: "Caveat", cursive;
+        font-size: 34px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--soft);
+        transform: rotate(-4deg);
+        transition: color 0.2s ease;
+      }
+      .mark:hover { color: var(--ink); }
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 3vw, 30px);
+      }
+      .topnav a {
+        color: var(--soft);
+        font-size: 15.5px;
+        font-weight: 500;
+        transition: color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+      }
+      .topnav a:hover, .topnav a:focus-visible { color: var(--ink); }
+      .topnav a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+      .topnav .nav-icon svg { width: 19px; height: 19px; display: block; }
+
+      /* ---------- Column ---------- */
+      .page {
+        position: relative;
+        z-index: 1;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: clamp(20px, 5vh, 56px) 24px 72px;
+      }
+
+      .name {
+        font-size: clamp(38px, 7vw, 44px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: var(--ink);
+        margin: 0 0 30px;
+      }
+
+      p { margin: 0 0 22px; }
+      .lead {
+        color: var(--ink);
+        font-size: 19.5px;
+        font-weight: 500;
+        line-height: 1.6;
+        letter-spacing: -0.01em;
+        margin-bottom: 26px;
+      }
+
+      /* antfu-style inline link: darker text, hairline underline */
+      .u {
+        color: var(--ink);
+        border-bottom: 1px solid var(--line-strong);
+        transition: border-color 0.2s ease;
+      }
+      .u:hover { border-bottom-color: var(--ink); }
+
+      /* ---------- Fact rows with pills ---------- */
+      .facts { margin: 26px 0 30px; }
+      .fact-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px 7px;
+        margin-bottom: 9px;
+        line-height: 1.5;
+      }
+      .fact-label { margin-right: 3px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--chip);
+        color: var(--chip-ink);
+        font-size: 14.5px;
+        font-weight: 500;
+        line-height: 1.4;
+        padding: 3px 10px 3px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+      }
+      .chip svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+      /* ---------- Divider ---------- */
+      .divider {
+        border: none;
+        width: 52px;
+        height: 1px;
+        background: var(--line-strong);
+        margin: 46px auto;
+        opacity: 0.7;
+      }
+
+      /* ---------- Find me on ---------- */
+      .find-label { margin-bottom: 12px; }
+      .find-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 26px;
+        margin-bottom: 20px;
+      }
+      .find-row a {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--ink);
+        font-weight: 500;
+        border-bottom: 1px solid var(--line-strong);
+        padding-bottom: 1px;
+        transition: border-color 0.2s ease;
+      }
+      .find-row a:hover { border-bottom-color: var(--ink); }
+      .find-row a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      .find-row svg { width: 18px; height: 18px; display: block; }
+
+      .mail-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+      .mail-addr { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 15.5px; }
+      .copy-btn {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--soft);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 500;
+        padding: 3px 12px;
+        min-height: 30px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .copy-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+      .copy-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .copy-note { font-size: 13.5px; color: var(--soft); opacity: 0; transition: opacity 0.25s ease; }
+      .copy-note.show { opacity: 1; }
+
+      /* ---------- Feedback ---------- */
+      .fb-question { color: var(--ink); font-weight: 600; font-size: 19px; letter-spacing: -0.01em; margin-bottom: 6px; }
+      .fb-sub { margin-bottom: 20px; }
+
+      .btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--body);
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 8px 18px;
+        min-height: 42px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease;
+      }
+      .btn:hover { border-color: var(--line-strong); color: var(--ink); }
+      .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .btn svg { width: 16px; height: 16px; }
+
+      .fb-form { margin-top: 26px; }
+      .fb-form[hidden] { display: none; }
+      .fb-field { margin-bottom: 18px; }
+      .fb-field label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--soft);
+        margin-bottom: 6px;
+      }
+      .fb-field input,
+      .fb-field textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.55;
+        padding: 10px 13px;
+        transition: border-color 0.2s ease;
+      }
+      .fb-field textarea { resize: vertical; min-height: 110px; }
+      .fb-field input::placeholder, .fb-field textarea::placeholder { color: var(--faint); }
+      .fb-field input:focus,
+      .fb-field textarea:focus { outline: none; border-color: var(--line-strong); }
+      .fb-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+      .fb-hint { font-size: 13.5px; color: var(--faint); }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 64px;
+        font-size: 14px;
+        color: var(--faint);
+      }
+
+      @media (max-width: 560px) {
+        body { font-size: 16.5px; }
+        .topbar { padding: 18px 20px; }
+        .mark { font-size: 30px; }
+        .topnav { gap: 15px; }
+        .topnav a { font-size: 14.5px; }
+        .chip { font-size: 14px; }
+      }
+    </style>
   </head>
-
   <body>
-    <div id="root"></div>
+    <script>
+      (function () {
+        try {
+          var next = localStorage.getItem("bgVariant") === "b" ? "a" : "b";
+          localStorage.setItem("bgVariant", next);
+          if (next === "b") document.documentElement.classList.add("bg-b");
+        } catch (e) {
+          if (Math.random() < 0.5) document.documentElement.classList.add("bg-b");
+        }
+      })();
+    </script>
+    <!-- Faint branch line-art in the margins, echoing the reference -->
+    <svg class="decor decor-tl" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M100 258 C96 190 104 150 92 96 C84 60 92 30 108 4" />
+      <path d="M96 176 C70 160 52 158 30 166" />
+      <path d="M98 128 C122 112 140 110 160 118" />
+      <path d="M94 84 C74 66 58 62 38 68" />
+      <path d="M100 52 C118 36 134 32 152 38" />
+      <circle cx="28" cy="167" r="4" /><circle cx="162" cy="119" r="4" />
+      <circle cx="36" cy="68" r="3.4" /><circle cx="154" cy="38" r="3.4" />
+      <circle cx="66" cy="160" r="2.6" /><circle cx="128" cy="112" r="2.6" />
+    </svg>
+    <svg class="decor decor-l" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M100 258 C96 190 104 150 92 96 C84 60 92 30 108 4" />
+      <path d="M96 176 C70 160 52 158 30 166" />
+      <path d="M98 128 C122 112 140 110 160 118" />
+      <path d="M94 84 C74 66 58 62 38 68" />
+      <circle cx="28" cy="167" r="4" /><circle cx="162" cy="119" r="4" /><circle cx="36" cy="68" r="3.4" />
+    </svg>
+    <svg class="decor decor-r" viewBox="0 0 200 260" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M100 258 C96 190 104 150 92 96 C84 60 92 30 108 4" />
+      <path d="M96 176 C70 160 52 158 30 166" />
+      <path d="M98 128 C122 112 140 110 160 118" />
+      <circle cx="28" cy="167" r="4" /><circle cx="162" cy="119" r="4" />
+    </svg>
+
+    <header class="topbar">
+      <a class="mark" href="#" aria-label="Ibrahim Mahmud — back to top">im</a>
+      <nav class="topnav" aria-label="Page">
+        <a href="#about">About</a>
+        <a href="#find">Contact</a>
+        <a href="#feedback">Feedback</a>
+        <a class="nav-icon" href="https://github.com/ibrahimmahmudx" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a class="nav-icon" href="https://www.linkedin.com/in/ibrahimmahmudx/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page">
+      <main>
+        <h1 class="name">Ibrahim Mahmud</h1>
+
+        <section id="about" aria-label="About">
+          <p class="lead">
+            There are two kinds of people in security — those who use other people's
+            tools, and those who can build their own. I'm teaching myself to be the
+            second kind.
+          </p>
+
+          <div class="facts">
+            <div class="fact-row">
+              <span class="fact-label">Interested in</span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#7c6aae" stroke-width="1.8" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+                Artificial Intelligence
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4a7d5b" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.4-2.9 7.4-7 9.3-4.1-1.9-7-4.9-7-9.3V5.8L12 3z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
+                Cyber Security
+              </span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Spending my time on</span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#8a6d3b" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+                How AI models reach an answer
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#4a6d8c" stroke-width="1.8" aria-hidden="true"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+                How a website reaches you
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#9c4a4a" stroke-width="1.8" aria-hidden="true"><path d="M8 3v4M16 3v4M9 21c-2.5-.8-4-2.6-4-5.2V11a7 7 0 0 1 14 0v4.8c0 2.6-1.5 4.4-4 5.2M9 21c.6-1 1.7-1.6 3-1.6s2.4.6 3 1.6M5 13H2.5M21.5 13H19M6.5 8L4 5.8M17.5 8L20 5.8"/></svg>
+                How either one can be broken
+              </span>
+            </div>
+          </div>
+
+          <p>
+            I'm Ibrahim Mahmud. Nobody is teaching me AI and cyber security — I'm
+            teaching myself, one broken thing at a time. And mostly, I keep asking one
+            question: what's actually happening underneath? A scanner, a website, an AI
+            model — I don't like depending on anything I couldn't one day take apart
+            and rebuild myself.
+          </p>
+
+          <p>
+            For now I'm still learning — mostly by breaking my own things first.
+          </p>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="find" aria-label="Contact">
+          <p class="find-label">Find me on</p>
+          <p class="find-row">
+            <a href="https://github.com/ibrahimmahmudx" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/ibrahimmahmudx/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+          </p>
+          <p class="mail-line">
+            <span>Or mail me at</span>
+            <a class="mail-addr u" href="mailto:hello@ibrahimmahmud.pro.bd">hello@ibrahimmahmud.pro.bd</a>
+            <button class="copy-btn" id="copyEmail" type="button">Copy</button>
+            <span class="copy-note" id="copyNote" role="status">Copied</span>
+          </p>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="feedback" aria-label="Feedback">
+          <p class="fb-question">Do you have any feedback, or a question for me?</p>
+          <p class="fb-sub">If something on this page could be better, or you simply want to ask something — I'd like to hear it.</p>
+          <button class="btn" id="fbYes" type="button" aria-expanded="false" aria-controls="fbForm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+            Yes — write to me
+          </button>
+
+          <form class="fb-form" id="fbForm" hidden novalidate method="POST" action="https://formspree.io/f/mvzezggv">
+            <div class="fb-field">
+              <label for="fbName">Your name</label>
+              <input id="fbName" name="name" type="text" autocomplete="name" placeholder="Your name" />
+            </div>
+            <div class="fb-field">
+              <label for="fbEmail">Your email (so I can reply)</label>
+              <input id="fbEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+            </div>
+            <div class="fb-field">
+              <label for="fbMessage">Your feedback or question</label>
+              <textarea id="fbMessage" name="message" required placeholder="Write it here…"></textarea>
+            </div>
+            <div class="fb-actions">
+              <button class="btn" type="submit">Send</button>
+              <span class="fb-hint" id="fbHint">Goes straight to my inbox.</span>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer>
+        <span>Build a world where hacking is no subject.</span>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("copyEmail");
+        var note = document.getElementById("copyNote");
+        var email = "hello@ibrahimmahmud.pro.bd";
+        var timer = null;
+        btn.addEventListener("click", function () {
+          function done() {
+            note.classList.add("show");
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () { note.classList.remove("show"); }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, function () {
+              fallback();
+              done();
+            });
+          } else {
+            fallback();
+            done();
+          }
+          function fallback() {
+            var ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+
+      (function () {
+        var yesBtn = document.getElementById("fbYes");
+        var form = document.getElementById("fbForm");
+        var firstField = document.getElementById("fbName");
+
+        yesBtn.addEventListener("click", function () {
+          var opening = form.hidden;
+          form.hidden = !opening;
+          yesBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+          yesBtn.childNodes[2].textContent = opening ? " Close the form" : " Yes — write to me";
+          if (opening) firstField.focus();
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("fbName").value.trim();
+          var email = document.getElementById("fbEmail").value.trim();
+          var message = document.getElementById("fbMessage").value.trim();
+          var hint = document.getElementById("fbHint");
+          if (!message) {
+            document.getElementById("fbMessage").focus();
+            return;
+          }
+          var sendBtn = form.querySelector('button[type="submit"]');
+          function mailtoFallback() {
+            var subject = "Feedback / question from your page";
+            var body = message + "\n\n—\n" +
+              "Name: " + (name || "—") + "\n" +
+              "Email: " + (email || "—");
+            var link = document.createElement("a");
+            link.href =
+              "mailto:hello@ibrahimmahmud.pro.bd" +
+              "?subject=" + encodeURIComponent(subject) +
+              "&body=" + encodeURIComponent(body);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+          }
+          sendBtn.disabled = true;
+          hint.textContent = "Sending…";
+          var data = new FormData();
+          data.append("name", name);
+          data.append("email", email);
+          data.append("message", message);
+          data.append("subject", "Feedback / question from your page");
+          fetch(form.action, {
+            method: "POST",
+            body: data,
+            headers: { "Accept": "application/json" }
+          }).then(function (res) {
+            sendBtn.disabled = false;
+            if (res.ok) {
+              form.reset();
+              hint.textContent = "Sent — thank you!";
+            } else {
+              hint.textContent = "That didn't go through — opening your email app instead.";
+              mailtoFallback();
+            }
+          }).catch(function () {
+            sendBtn.disabled = false;
+            hint.textContent = "That didn't go through — opening your email app instead.";
+            mailtoFallback();
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
